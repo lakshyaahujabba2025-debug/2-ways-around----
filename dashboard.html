@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2 WAYS AROUND | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <style>
+        body { padding-top: 2rem; }
+        .dashboard-container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .back-link { margin-bottom: 2rem; display: inline-block; color: var(--accent-color); text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="dashboard-container">
+        <a href="/" class="back-link">← Back to Website</a>
+        <h1 class="section-title">Admin Dashboard</h1>
+        
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Views</h3>
+                <p id="total-views-count">0</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-grid">
+            <div class="analytics-card">
+                <h3>Destination Performance</h3>
+                <div id="analytics-chart-list">
+                    <!-- Analytics data will be injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+
+        async function renderDashboard() {
+            try {
+                const res = await fetch(`${API_BASE}/analytics`);
+                const data = await res.json();
+                
+                document.getElementById('total-views-count').textContent = data.totalViews;
+                
+                const list = document.getElementById('analytics-chart-list');
+                list.innerHTML = data.blogViews.map(blog => `
+                    <div class="analytics-bar-item">
+                        <span class="bar-label">${blog.name}</span>
+                        <span class="bar-value">${blog.views} Views</span>
+                    </div>
+                `).join('');
+            } catch (err) {
+                console.error('Error fetching analytics:', err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderDashboard);
+    </script>
+</body>
+</html>

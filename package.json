@@ -1,0 +1,15 @@
+{
+  "name": "2-ways-around-backend",
+  "version": "1.0.0",
+  "description": "Backend for 2 WAYS AROUND travel blog",
+  "main": "server.js",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
